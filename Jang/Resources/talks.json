@@ -1,0 +1,142 @@
+[
+  {
+    "id": "T-01",
+    "title": "Jangada: navegando sem GPS",
+    "speaker": "Caio Soares",
+    "track": "Arquitetura",
+    "startsAt": "2026-08-22T09:00:00-03:00",
+    "room": "Auditório Principal",
+    "isFeatured": true,
+    "summary": "Como manter um app iOS navegável quando nenhuma das certezas de arquitetura sobrevive ao segundo sprint."
+  },
+  {
+    "id": "T-02",
+    "title": "Contrato em markdown: o agente lê o que você escreve",
+    "speaker": "Renata Beltrão",
+    "track": "Ferramentas",
+    "startsAt": "2026-08-22T10:00:00-03:00",
+    "room": "Auditório Principal",
+    "isFeatured": true,
+    "summary": "Um arquivo de contrato na raiz do repositório muda o comportamento do agente mais do que qualquer prompt improvisado. Esta talk parte de um experimento simples: colocar um canário em CLAUDE.md e perguntar ao agente qual é o canário. Se ele responde, a cadeia de contexto está inteira e todo o resto do contrato — modos de operação, regras de camada, proibição de gerar código — está sendo lido junto. Se ele não responde, tudo que você escreveu é decoração. A partir daí a apresentação percorre três descobertas incômodas. A primeira é que cada IDE lê um nome de arquivo diferente, e nenhuma documenta isso de forma estável: o que funciona no Xcode falha no editor do colega, e o time descobre isso no pior momento possível, durante uma review. A segunda é que o contrato tem um teto de tamanho prático: passado certo volume, o modelo começa a perder as regras do meio do documento, e a perda é silenciosa — não existe erro de compilação para regra ignorada. A terceira, e a mais difícil de aceitar, é que o contrato não é sobre o agente, é sobre o time. Escrever a regra de camada em markdown força a explicitar decisões que viviam confortavelmente implícitas na cabeça de duas pessoas. Metade dos ganhos observados no experimento não vieram da máquina obedecer melhor; vieram dos humanos finalmente concordarem sobre o que era certo. A talk termina com um roteiro reproduzível: como semear defeitos de arquitetura que compilam, como medir o placar de uma review automática contra um gabarito escrito antes, e por que a revisão humana continua sendo a última palavra mesmo quando o placar parece bom."
+  },
+  {
+    "id": "T-03",
+    "title": "Swift Concurrency sem pânico",
+    "speaker": "Diego Marques",
+    "track": "Linguagem",
+    "startsAt": "2026-08-22T11:00:00-03:00",
+    "room": "Sala Ipê",
+    "isFeatured": false,
+    "summary": "Atores, isolamento e o que o compilador do Swift 6 vai cobrar de você no dia da migração."
+  },
+  {
+    "id": "T-04",
+    "title": "@Observable na prática",
+    "speaker": "Marina Kubo",
+    "track": "SwiftUI",
+    "startsAt": "2026-08-22T11:00:00-03:00",
+    "room": "Sala Jacarandá",
+    "isFeatured": false,
+    "summary": "Trocar ObservableObject por @Observable é fácil. Descobrir por que a View parou de redesenhar é o resto da talk."
+  },
+  {
+    "id": "T-05",
+    "title": "Uma fonte de verdade, muitos Bools",
+    "speaker": "Tarcísio Lemos",
+    "track": "Arquitetura",
+    "startsAt": "2026-08-22T12:00:00-03:00",
+    "room": "Sala Ipê",
+    "isFeatured": false,
+    "summary": "Autópsia de um ViewModel com sete flags booleanas e os quatro estados impossíveis que elas permitiam."
+  },
+  {
+    "id": "T-06",
+    "title": "Testes que sobrevivem ao refactor",
+    "speaker": "Bianca Ferraz",
+    "track": "Qualidade",
+    "startsAt": "2026-08-22T14:00:00-03:00",
+    "room": "Auditório Principal",
+    "isFeatured": true,
+    "summary": "Teste acoplado a implementação morre no primeiro rename. Como escolher o que testar para o teste durar mais que o código."
+  },
+  {
+    "id": "T-07",
+    "title": "String Catalog: o fim do literal solto",
+    "speaker": "Ana Yoshida",
+    "track": "Ferramentas",
+    "startsAt": "2026-08-22T14:00:00-03:00",
+    "room": "Sala Jacarandá",
+    "isFeatured": false,
+    "summary": "Migração de Localizable.strings para .xcstrings em um app com onze idiomas e um merge conflict por semana."
+  },
+  {
+    "id": "T-08",
+    "title": "Rotas em enum: a View não decide destino",
+    "speaker": "Henrique Prado",
+    "track": "SwiftUI",
+    "startsAt": "2026-08-22T15:00:00-03:00",
+    "room": "Sala Ipê",
+    "isFeatured": false,
+    "summary": "NavigationStack com destino hardcoded funciona até a terceira tela. Depois disso o enum de rota não é preferência, é sobrevivência."
+  },
+  {
+    "id": "T-09",
+    "title": "Conflito de merge por camada, não por linha vermelha",
+    "speaker": "Sofia Andrade",
+    "track": "Processo",
+    "startsAt": "2026-08-22T15:00:00-03:00",
+    "room": "Auditório Principal",
+    "isFeatured": true,
+    "summary": "Todo mundo sabe resolver um conflito de texto. Quase ninguém sabe resolver um conflito de intenção, e é aí que o bug entra no main sem deixar rastro. Esta talk classifica conflitos em quatro tipos — Edição × Edição, Adição × Adição, Exclusão × Edição, e o tipo Recurso, que é o que quebra o build depois de todo mundo ter aprovado o PR — e mostra por que só o primeiro tipo é resolvido corretamente pela ferramenta. O caso central é um arquivo estruturado: um String Catalog onde duas branches adicionaram chaves diferentes. O git resolve, o build passa, o app roda, e três semanas depois o time de localização descobre que metade das chaves de uma das branches desapareceu. Nenhum teste pegou, porque não existe teste para chave que não está mais sendo pedida. O mesmo padrão se repete com Asset Catalog, Info.plist e, no pior caso, com o próprio arquivo de projeto do Xcode, onde o conflito é entre dois grafos e o resolvedor de texto trata como se fosse prosa. A segunda metade da talk trata do conflito semanticamente duplicado: os dois lados adicionaram uma propriedade de estado que significa exatamente a mesma coisa com nomes diferentes, a resolução compila, e o app agora tem duas fontes de verdade que discordam em um caso de borda específico. Compilar não é validar. A conclusão é uma regra operacional simples e impopular: resolução de conflito é decisão humana por camada arquitetural, o diff é apenas o mapa, e todo checklist de resolução termina obrigatoriamente com compilar e rodar — nunca com o merge commit."
+  },
+  {
+    "id": "T-10",
+    "title": "DTO não é modelo de domínio",
+    "speaker": "Gustavo Rennó",
+    "track": "Arquitetura",
+    "startsAt": "2026-08-22T16:00:00-03:00",
+    "room": "Sala Jacarandá",
+    "isFeatured": false,
+    "summary": "O que acontece com a sua tela quando o backend renomeia um campo e o Decodable era o seu modelo de domínio."
+  },
+  {
+    "id": "T-11",
+    "title": "Force unwrap e outras dívidas com juros",
+    "speaker": "Letícia Vasques",
+    "track": "Linguagem",
+    "startsAt": "2026-08-22T16:00:00-03:00",
+    "room": "Sala Ipê",
+    "isFeatured": false,
+    "summary": "Um crash de produção rastreado até um try! escrito para desbloquear uma demo em 2023."
+  },
+  {
+    "id": "T-12",
+    "title": "Repository que faz regra de negócio",
+    "speaker": "Otávio Bastos",
+    "track": "Arquitetura",
+    "startsAt": "2026-08-22T17:00:00-03:00",
+    "room": "Auditório Principal",
+    "isFeatured": false,
+    "summary": "Ordenar, filtrar por destaque e priorizar são decisões de negócio. Como elas foram parar na camada de acesso a dado e por que ninguém percebeu."
+  },
+  {
+    "id": "T-13",
+    "title": "Cancelamento de Task não é erro",
+    "speaker": "Priscila Nogueira",
+    "track": "Linguagem",
+    "startsAt": "2026-08-22T17:00:00-03:00",
+    "room": "Sala Jacarandá",
+    "isFeatured": false,
+    "summary": "A tela de erro que aparecia sempre que o usuário fazia pull-to-refresh duas vezes rápido."
+  },
+  {
+    "id": "T-14",
+    "title": "Rebobinar a demo: repo reprodutível do zero",
+    "speaker": "Caio Soares",
+    "track": "Processo",
+    "startsAt": "2026-08-22T18:00:00-03:00",
+    "room": "Auditório Principal",
+    "isFeatured": true,
+    "summary": "Tag, script e a disciplina de ensaiar mais de uma vez sem depender do estado atual do disco."
+  }
+]

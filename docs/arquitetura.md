@@ -64,6 +64,12 @@ Não negociáveis. Cada uma protege um momento da apresentação:
 
 ## 4. Estilo Swift/SwiftUI
 
+**Modo de linguagem: Swift 6.** `SWIFT_VERSION = 6.0` em Debug e Release, com `SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor` e `SWIFT_APPROACHABLE_CONCURRENCY = YES`. Deployment target iOS 27.
+
+Consequência para quem revisa: **defeito de concorrência não compila.** `@MainActor` faltando, estado mutável compartilhado sem isolamento, `Sendable` violado — o compilador barra antes do PR. Achado dessa classe apontado em código que compila é falso positivo. O que sobrevive ao Swift 6 e ainda assim está errado é violação de **camada** (§3) e de estilo, não de concorrência.
+
+`ExistentialAny` **não** está ligado: `protocol` aparece sem `any` e isso é correto aqui.
+
 - `async/await`. Sem closure de completion em código novo.
 - `try!`, `as!` e force unwrap **proibidos**. Erro de decode é caminho tratado.
 - `final` em classe que não é feita pra herança.

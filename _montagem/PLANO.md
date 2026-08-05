@@ -54,6 +54,7 @@ Repita no Antigravity/VSCode e **anote qual nome de arquivo cada ferramenta lê.
 
 ## Etapa 2 — dados e serviço fake ⏱ 30 min
 
+`MODO ESCRITA`.
 `Resources/talks.json` — 12 a 20 talks, campos: `id`, `title`, `speaker`, `track`, `startsAt` (ISO8601), `room`, `isFeatured`, `summary`. Pelo menos duas talks com `summary` longo (serve de combustível para entupir contexto na Etapa 7).
 
 `Services/API/TalkService.swift` — assíncrono, lê o bundle, devolve DTO. Zero rede.
