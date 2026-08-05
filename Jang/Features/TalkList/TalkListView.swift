@@ -26,8 +26,6 @@ struct TalkListView: View {
         .task { await viewModel.load() }
     }
 
-    // MARK: - Estado
-
     @ViewBuilder
     private var content: some View {
         switch viewModel.source.state {
@@ -40,7 +38,7 @@ struct TalkListView: View {
                     .font(JangStyle.rowSubtitle)
                     .foregroundStyle(JangStyle.subtitle)
             } else {
-                List(talks) { talk in
+                List(talks.filter { $0.startsAt > .now }) { talk in
                     NavigationLink(destination: TalkDetailView(talk: talk, selection: selection)) {
                         row(for: talk)
                     }
@@ -59,8 +57,6 @@ struct TalkListView: View {
             }
         }
     }
-
-    // MARK: - Linha
 
     private func row(for talk: Talk) -> some View {
         let formatter = DateFormatter()
