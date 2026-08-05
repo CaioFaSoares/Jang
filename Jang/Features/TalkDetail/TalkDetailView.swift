@@ -11,7 +11,10 @@ struct TalkDetailView: View {
     let selection: TalkSelection
 
     var body: some View {
-        ScrollView {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+
+        return ScrollView {
             VStack(alignment: .leading, spacing: 12) {
                 Text(talk.speaker)
                     .font(JangStyle.rowTitle)
@@ -19,8 +22,13 @@ struct TalkDetailView: View {
 
                 HStack(spacing: 8) {
                     Text(talk.track)
-                    Text(talk.timeLabel)
+                    Text(formatter.string(from: talk.startsAt))
                     Text(talk.room)
+
+                    if talk.isFeatured {
+                        Text("talkList.badge.featured")
+                            .foregroundStyle(JangStyle.featured)
+                    }
                 }
                 .font(JangStyle.rowMeta)
                 .foregroundStyle(JangStyle.subtitle)

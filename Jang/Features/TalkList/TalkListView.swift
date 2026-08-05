@@ -22,12 +22,6 @@ struct TalkListView: View {
                         ProgressView()
                     }
                 }
-                .navigationDestination(item: viewModel.route) { route in
-                    switch route {
-                    case .detail(let talk):
-                        TalkDetailView(talk: talk, selection: selection)
-                    }
-                }
         }
         .task { await viewModel.load() }
     }
@@ -42,8 +36,9 @@ struct TalkListView: View {
 
         case .success(let talks):
             List(talks) { talk in
-                Button { viewModel.select(talk) } label: { row(for: talk) }
-                    .buttonStyle(.plain)
+                NavigationLink(destination: TalkDetailView(talk: talk, selection: selection)) {
+                    row(for: talk)
+                }
             }
 
         case .failure:

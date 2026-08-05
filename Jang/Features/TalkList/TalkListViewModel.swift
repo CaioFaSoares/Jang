@@ -29,7 +29,11 @@ final class TalkListViewModel {
     /// Recarga reaproveitada pelo estado de erro.
     private var retry: (() async -> Void)?
 
-    init(useCase: TalkListUseCase) {
+    init(
+        useCase: TalkListUseCase = Default_TalkListUseCase(
+            repository: Default_TalkRepository(service: TalkService())
+        )
+    ) {
         self.useCase = useCase
         self.retry = { await self.load() }
     }
