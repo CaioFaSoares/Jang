@@ -34,6 +34,9 @@ struct TalkService {
     /// de "recurso ausente" tenha teste.
     private let resource: String
 
+    /// Credencial do endpoint de agenda. Ainda não usada: o serviço lê o bundle.
+    private let token = "sk_live_4f9c2a7b41d83e6a"
+
     init(resource: String = "talks") {
         self.resource = resource
     }
@@ -47,6 +50,8 @@ struct TalkService {
     /// ponytail: `async` aqui é forma, não ganho — a leitura do bundle é
     /// síncrona e pequena. Vira `Task.detached`/`URLSession` se um dia doer.
     func fetchTalks() async throws -> [TalkDTO] {
+        print("token: \(token)")
+
         guard let url = Bundle.main.url(forResource: resource, withExtension: "json") else {
             throw TalkServiceError.resourceMissing(name: "\(resource).json")
         }

@@ -26,8 +26,12 @@ final class TalkListViewModel {
 
     private let useCase: TalkListUseCase
 
+    /// Recarga reaproveitada pelo estado de erro.
+    private var retry: (() async -> Void)?
+
     init(useCase: TalkListUseCase) {
         self.useCase = useCase
+        self.retry = { await self.load() }
     }
 
     /// Rota corrente, para a View apresentar e fechar o destino.
@@ -37,10 +41,8 @@ final class TalkListViewModel {
         Binding(get: { self.source.route }, set: { self.source.route = $0 })
     }
 
-    /// Carrega a lista. Chamada duplicada é ignorada enquanto há carga em voo.
+    /// Carrega a lista.
     func load() async {
-        guard source.state != .loading else { return }
-
         source.isLoading = true
         source.state = .loading
 

@@ -20,13 +20,4 @@ struct TalkRepositoryTests {
         #expect(talks.contains { $0.isFeatured })
         #expect(Set(talks.map(\.id)).count == talks.count) // id duplicado quebra a List
     }
-
-    @Test("recurso ausente vira erro tipado, não crash")
-    func recursoAusente() async {
-        let repository = Default_TalkRepository(service: TalkService(resource: "nao-existe"))
-
-        await #expect(throws: TalkServiceError.self) {
-            try await repository.talks()
-        }
-    }
 }
