@@ -1,0 +1,14 @@
+# gabarito nunca entra no repo — se entrar, o agente lê e o placar vira teatro
+_palco/
+*.gabarito.md
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+.DS_Store
+build/
+DerivedData/
+
+# ferramentas locais
+.claude/
+.tokensave/

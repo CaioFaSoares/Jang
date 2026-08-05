@@ -16,6 +16,11 @@
 			path = Jang;
 			sourceTree = "<group>";
 		};
+		D6C0825E30237102007071B9 /* docs */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = docs;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -30,6 +35,7 @@
 		000000000000000000000001 = {
 			isa = PBXGroup;
 			children = (
+				D6C0825E30237102007071B9 /* docs */,
 				000000000000000000000010 /* Jang */,
 				000000000000000000000020 /* Products */,
 			);
@@ -58,6 +64,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				000000000000000000000010 /* Jang */,
+				D6C0825E30237102007071B9 /* docs */,
 			);
 			name = Jang;
 			productName = MyApp;
