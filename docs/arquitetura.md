@@ -9,7 +9,7 @@ Referência estável. Vale para **construir** (`MODO ESCRITA`) e para **revisar*
 ## 1. Forma do repo
 
 ```
-Jangada/
+Jang/  (raiz do repo)
 ├── CLAUDE.md              ← contrato-roteador (fonte única)
 ├── AGENTS.md              ← ponteiro
 ├── docs/                  ← FÁBRICA (estável entre execuções)
@@ -19,7 +19,7 @@ Jangada/
 │   └── solve_conflict.md  ← idem, de conflito
 ├── _montagem/PLANO.md     ← como este projeto é construído
 ├── _saida/                ← PRODUTO: artefato gerado pelo agente
-├── Jangada/
+├── Jang/
 │   ├── App/
 │   ├── Features/
 │   │   ├── TalkList/      ← View · ViewModel · UseCase · Repository · Model · Route
@@ -31,7 +31,7 @@ Jangada/
 │   │   └── Mocks/         ← nunca em target de produção
 │   ├── Services/API/      ← fake: lê JSON do bundle
 │   └── Resources/         ← talks.json · Localizable.xcstrings · Assets
-└── JangadaTests/
+└── JangTests/
 ```
 
 `TalkList` é a feature completa. `TalkDetail` é anêmica **de propósito** — serve para o agente apontar *o que falta*, que é um tipo de achado diferente de *o que está errado*.
@@ -95,11 +95,11 @@ As issues precisam existir de verdade no GitHub, com corpo escrito: o fluxo demo
 
 ```bash
 # build
-xcodebuild -scheme Jangada \
+xcodebuild -scheme Jang \
   -destination 'platform=iOS Simulator,name=iPhone 16' build | tail -5
 
 # testes
-xcodebuild test -scheme Jangada \
+xcodebuild test -scheme Jang \
   -destination 'platform=iOS Simulator,name=iPhone 16' | tail -10
 
 # diff da branch contra dev
