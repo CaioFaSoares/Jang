@@ -99,14 +99,22 @@ As issues precisam existir de verdade no GitHub, com corpo escrito: o fluxo demo
 
 ## 6. Comandos
 
+O deployment target é iOS 27, então o destino precisa ser um device que tenha runtime iOS 27 instalado (`xcrun simctl list runtimes`). Hoje o mais novo disponível é o `iPhone 17` — **`iPhone 16` não serve** e falha com "Unsupported destination".
+
 ```bash
 # build
 xcodebuild -scheme Jang \
-  -destination 'platform=iOS Simulator,name=iPhone 16' build | tail -5
+  -destination 'platform=iOS Simulator,name=iPhone 17' build | tail -5
 
 # testes
 xcodebuild test -scheme Jang \
-  -destination 'platform=iOS Simulator,name=iPhone 16' | tail -10
+  -destination 'platform=iOS Simulator,name=iPhone 17' | tail -10
+
+# testes em dois passos — use se o passo único acima for barrado ou travar
+xcodebuild build-for-testing -scheme Jang \
+  -destination 'platform=iOS Simulator,name=iPhone 17' | tail -5
+xcodebuild test-without-building -scheme Jang \
+  -destination 'platform=iOS Simulator,name=iPhone 17' | tail -10
 
 # diff da branch contra dev
 git diff dev...HEAD
