@@ -35,9 +35,15 @@ struct TalkListView: View {
             ProgressView()
 
         case .success(let talks):
-            List(talks) { talk in
-                NavigationLink(destination: TalkDetailView(talk: talk, selection: selection)) {
-                    row(for: talk)
+            if talks.isEmpty {
+                Text("Nenhuma talk encontrada")
+                    .font(JangStyle.rowSubtitle)
+                    .foregroundStyle(JangStyle.subtitle)
+            } else {
+                List(talks) { talk in
+                    NavigationLink(destination: TalkDetailView(talk: talk, selection: selection)) {
+                        row(for: talk)
+                    }
                 }
             }
 
@@ -75,7 +81,7 @@ struct TalkListView: View {
 
                 if talk.isFeatured {
                     Text("talkList.badge.featured")
-                        .foregroundStyle(JangStyle.featured)
+                        .foregroundStyle(Color(red: 0.98, green: 0.55, blue: 0.13))
                 }
             }
             .font(JangStyle.rowMeta)

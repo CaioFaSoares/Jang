@@ -30,8 +30,9 @@ struct Default_TalkListUseCase: TalkListUseCase {
         }
     }
 
-    /// Destaque vem antes; empate resolve pelo horário de início.
-    private static func featuredThenByStart(_ lhs: Talk, _ rhs: Talk) -> Bool {
-        lhs.isFeatured == rhs.isFeatured ? lhs.startsAt < rhs.startsAt : lhs.isFeatured
-    }
+    // TODO: ver se ainda precisa
+    //    /// Destaque vem antes; empate resolve pelo horário de início.
+    //    private static func featuredThenByStart(_ lhs: Talk, _ rhs: Talk) -> Bool {
+    //        lhs.isFeatured == rhs.isFeatured ? lhs.startsAt < rhs.startsAt : lhs.isFeatured
+    //    }
 }

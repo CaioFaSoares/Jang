@@ -5,7 +5,7 @@ import SwiftUI
 /// Não chama serviço nem Repository: chama UseCase (`docs/arquitetura.md` §3).
 @MainActor
 @Observable
-final class TalkListViewModel {
+class TalkListViewModel {
 
     /// Estado da tela. **Enum**, nunca coleção de `Bool` solto.
     enum State: Equatable {
