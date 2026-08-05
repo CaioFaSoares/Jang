@@ -7,6 +7,7 @@ import SwiftUI
 struct TalkListView: View {
 
     @State private var viewModel: TalkListViewModel
+    @State private var selection = TalkSelection()
 
     init(viewModel: TalkListViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -16,10 +17,15 @@ struct TalkListView: View {
         NavigationStack {
             content
                 .navigationTitle(Text("talkList.title"))
+                .overlay {
+                    if viewModel.source.isLoading {
+                        ProgressView()
+                    }
+                }
                 .navigationDestination(item: viewModel.route) { route in
                     switch route {
                     case .detail(let talk):
-                        TalkDetailView(talk: talk)
+                        TalkDetailView(talk: talk, selection: selection)
                     }
                 }
         }
@@ -59,7 +65,7 @@ struct TalkListView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(talk.title)
                 .font(JangStyle.rowTitle)
-                .foregroundStyle(JangStyle.title)
+                .foregroundStyle(selection.lastOpenedID == talk.id ? JangStyle.featured : JangStyle.title)
 
             Text(talk.speaker)
                 .font(JangStyle.rowSubtitle)

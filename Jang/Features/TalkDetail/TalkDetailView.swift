@@ -8,6 +8,7 @@ import SwiftUI
 struct TalkDetailView: View {
 
     let talk: Talk
+    let selection: TalkSelection
 
     var body: some View {
         ScrollView {
@@ -36,6 +37,7 @@ struct TalkDetailView: View {
             .padding()
         }
         .navigationTitle(talk.title)
+        .onAppear { selection.lastOpenedID = talk.id }
     }
 }
 
@@ -51,7 +53,8 @@ struct TalkDetailView: View {
                 room: "Auditório Principal",
                 isFeatured: true,
                 summary: "Resumo de preview."
-            )
+            ),
+            selection: TalkSelection()
         )
     }
 }

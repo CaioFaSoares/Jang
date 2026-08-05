@@ -18,6 +18,7 @@ final class TalkListViewModel {
     /// Única fonte de estado mutável da tela.
     struct Source: Equatable {
         var state: State = .idle
+        var isLoading = false
         var route: TalkListRoute?
     }
 
@@ -40,14 +41,17 @@ final class TalkListViewModel {
     func load() async {
         guard source.state != .loading else { return }
 
+        source.isLoading = true
         source.state = .loading
 
         do {
             source.state = .success(try await useCase.talks())
+            source.isLoading = false
         } catch is CancellationError {
             source.state = .idle // cancelar não é errar: a tela volta ao ponto neutro
         } catch {
             source.state = .failure
+            source.isLoading = false
         }
     }
 
