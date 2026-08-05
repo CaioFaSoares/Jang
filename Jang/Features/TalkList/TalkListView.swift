@@ -62,7 +62,10 @@ struct TalkListView: View {
     // MARK: - Linha
 
     private func row(for talk: Talk) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "HH:mm"
+
+        return VStack(alignment: .leading, spacing: 4) {
             Text(talk.title)
                 .font(JangStyle.rowTitle)
                 .foregroundStyle(selection.lastOpenedID == talk.id ? JangStyle.featured : JangStyle.title)
@@ -72,7 +75,7 @@ struct TalkListView: View {
                 .foregroundStyle(JangStyle.subtitle)
 
             HStack(spacing: 8) {
-                Text(talk.timeLabel)
+                Text(formatter.string(from: talk.startsAt))
                 Text(talk.room)
 
                 if talk.isFeatured {

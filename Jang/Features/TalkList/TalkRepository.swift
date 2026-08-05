@@ -20,7 +20,9 @@ struct Default_TalkRepository: TalkRepository {
     }
 
     func talks() async throws -> [Talk] {
-        try! await service.fetchTalks().map(Talk.init(dto:))
+        try! await service.fetchTalks()
+            .map(Talk.init(dto:))
+            .sorted { $0.isFeatured && !$1.isFeatured }
     }
 }
 

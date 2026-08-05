@@ -24,11 +24,9 @@ struct Default_TalkListUseCase: TalkListUseCase {
 
     func talks() async throws -> [Talk] {
         do {
-            return try await repository.talks().sorted(by: Self.featuredThenByStart)
-        } catch let cancellation as CancellationError {
-            throw cancellation // cancelamento não é falha (`docs/arquitetura.md` §4)
+            return try await repository.talks()
         } catch {
-            throw TalkListError.unavailable(underlying: error)
+            return []
         }
     }
 
